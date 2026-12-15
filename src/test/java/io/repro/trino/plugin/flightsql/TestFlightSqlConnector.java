@@ -48,8 +48,8 @@ class TestFlightSqlConnector
     @Test
     void predicatePushdown()
     {
-        MaterializedResult result = computeActual("SELECT value FROM flight.app.inttable WHERE id = 1");
-        assertThat(result.getRowCount()).isLessThanOrEqualTo(1);
+        assertThat(query("SELECT value FROM flight.app.inttable WHERE id = 1"))
+                .isFullyPushedDown();
     }
 
     @Test
